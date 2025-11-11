@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travly | Home & About</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="script.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Travly</a>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <nav id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="district.html">District info</a>
+      <a href="video.html">Video tour</a>
+      <a href="map.html">Map</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" class="container">
+    <h2>Welcome to Travly</h2>
+    <p>Discover the best travel tips, explore amazing destinations, and enjoy our visual guides designed to inspire your next adventure. Whether you're planning a quick getaway or a long journey, Travly helps you find the beauty and stories behind every place you visit.</p>
+
+    <img src="Blue and White Globe Y2K Streetwear Logo.png" alt="About Travly" style="width: 30%; display: block; margin: 20px auto; border-radius: 10px;" loading="lazy">
+  </section>
+
+  <section id="about" class="container">
+    <h2>About Travly</h2>
+    <p>Travly is your friendly travel companion a place where exploration meets inspiration. Our mission is to help travelers discover unique destinations, find useful tips, and experience the world through stunning visuals and authentic stories. Whether you're an adventurer, a city explorer, or a dreamer planning your next trip, Travly is here to guide you every step of the way.</p>
+
+    <img src="64fad3c9ba4f7961849487.jpg" alt="About Travly" style="width: 60%; display: block; margin: 20px auto; border-radius: 10px;" loading="lazy">
+  </section>
+
+  <section class="container">
+    <h2>Pricing</h2>
+    <table class="table table-zebra" style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr><th>Place</th><th>Address</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Baiterek</td><td>Bayterek area</td><td>$5</td></tr>
+        <tr><td>Ailand</td><td>Korgalzhinskoe Highway 2</td><td>$15</td></tr>
+        <tr><td>KhanShatyr</td><td>Turan 37</td><td>0$</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container">
+    <h2>Gallery</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <button class="filter-btn" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="nature">Nature</button>
+      <button class="filter-btn" data-filter="city">City</button>
+      <button class="filter-btn" data-filter="people">People</button>
+    </div>
+
+    <div class="gallery">
+      <img class="g-item" data-cat="nature" src="природа.jpg" alt="n1" loading="lazy">
+      <img class="g-item" data-cat="city"   src="города.jpg" alt="c1" loading="lazy">
+      <img class="g-item" data-cat="people" src="люди.jpeg" alt="p1" loading="lazy">
+      <img class="g-item" data-cat="nature" src="все.jpg" alt="n2" loading="lazy">
+    </div>
+  </section>
+
+  <div class="modal fade" id="lightbox" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <img id="lightboxImg" alt="" style="width:100%;height:auto;border-radius:10px">
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <footer>
+    <p>Advertising | Privacy Policy | Contact us: 240435@astanait.edu.kz | ☎ +7 708 354 1213</p>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('nav-menu');
+    toggle.addEventListener('click', () => menu.classList.toggle('active'));
+
+    document.querySelectorAll('.filter-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var f = this.getAttribute('data-filter');
+        document.querySelectorAll('.g-item').forEach(function(img){
+          var c = img.getAttribute('data-cat');
+          if(f === 'all' || c === f){
+            img.style.display = '';
+            img.style.opacity = '1';
+          } else {
+            img.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.g-item').forEach(function(img){
+      img.addEventListener('click', function(){
+        var src = this.getAttribute('src');
+        var light = document.getElementById('lightboxImg');
+        if(light){ light.setAttribute('src', src); }
+        if (typeof bootstrap !== 'undefined'){
+          var m = new bootstrap.Modal(document.getElementById('lightbox'));
+          m.show();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
